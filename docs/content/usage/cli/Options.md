@@ -13,9 +13,9 @@ weight: 4
 When using the standard `--path` option, all certificates and account configurations are saved to a folder `.lego` in the current working directory.
 
 
-## Let's Encrypt ACME server
+## ACME server
 
-lego defaults to communicating with the production Let's Encrypt ACME server.
+lego defaults to communicating with the production Let's Encrypt ACME server, but supports any ACME CA.
 If you'd like to test something without issuing real certificates, consider using the staging endpoint instead:
 
 ```bash
@@ -76,10 +76,10 @@ Remember that some ACME providers impose a rate limit on certain actions (at the
 
 There are also situations, where this verification step doesn't work as expected:
 
-- A "split DNS" setup gives different answers to clients on the internal network (Lego) vs. on the public internet (Let's Encrypt).
+- A "split DNS" setup gives different answers to clients on the internal network (Lego) vs. on the public internet (the ACME server).
 - With "hidden master" setups, Lego may be able to directly talk to the primary DNS server, while the `_acme-challenge` record might not have fully propagated to the (public) secondary servers, yet.
 
-The effect is the same: Lego determined the challenge token to be installed correctly, while Let's Encrypt has a different view, and rejects the certificate order.
+The effect is the same: Lego determined the challenge token to be installed correctly, while the ACME server has a different view, and rejects the certificate order.
 
 In these cases, you can instruct Lego to use a different DNS resolver, using the `--dns.resolvers` flag.
 You should prefer one on the public internet, otherwise you might be susceptible to the same problem.

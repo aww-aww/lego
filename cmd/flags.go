@@ -81,7 +81,7 @@ func CreateFlags(defaultPath string) []cli.Flag {
 		&cli.BoolFlag{
 			Name:    flgAcceptTOS,
 			Aliases: []string{"a"},
-			Usage:   "By setting this flag to true you indicate that you accept the current Let's Encrypt terms of service.",
+			Usage:   "By setting this flag to true you indicate that you accept the current CA terms of service.",
 		},
 		&cli.StringFlag{
 			Name:    flgEmail,

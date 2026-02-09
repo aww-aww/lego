@@ -1,5 +1,5 @@
 // Let's Encrypt client to go!
-// CLI application for generating Let's Encrypt certificates using the ACME package.
+// CLI application for generating certificates for Let's Encrypt and other ACME CAs.
 package main
 
 import (
@@ -17,7 +17,7 @@ func main() {
 	app := cli.NewApp()
 	app.Name = "lego"
 	app.HelpName = "lego"
-	app.Usage = "Let's Encrypt client written in Go"
+	app.Usage = "Let's Encrypt/ACME client written in Go"
 	app.EnableBashCompletion = true
 
 	app.Version = getVersion()

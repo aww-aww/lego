@@ -92,7 +92,7 @@ func createStubApp() *cli.App {
 	app := cli.NewApp()
 	app.Name = "lego"
 	app.HelpName = "lego"
-	app.Usage = "Let's Encrypt client written in Go"
+	app.Usage = "Let's Encrypt/ACME client written in Go"
 	app.Flags = cmd.CreateFlags("./.lego")
 	app.Commands = cmd.CreateCommands()
 

@@ -130,7 +130,7 @@ snapcrafts:
           - network-bind
 
 aurs:
-  - description: "Let s Encrypt client and ACME library written in Go"
+  - description: "Let's Encrypt/ACME client and library written in Go"
     skip_upload: false
     homepage: https://go-acme.github.io/lego/
     name: 'lego-bin'
