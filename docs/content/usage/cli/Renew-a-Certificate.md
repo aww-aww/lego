@@ -9,7 +9,7 @@ This guide describes how to renew existing certificates.
 
 <!--more-->
 
-Certificates issues by Let's Encrypt are valid for a period of 90 days.
+Certificates issued by Let's Encrypt (and some other CAs) are valid for a period of 90 days.
 To avoid certificate errors, you need to ensure that you renew your certificate *before* it expires.
 
 In order to renew a certificate, follow the general instructions laid out under [Obtain a Certificate]({{% ref "usage/cli/Obtain-a-Certificate" %}}), and replace `lego ... run` with `lego ... renew`.
