@@ -29,9 +29,11 @@ type Doer struct {
 func NewDoer(client *http.Client, userAgent string) *Doer {
 	client.Transport = newHTTPSOnly(client)
 
+	ua := fmt.Sprintf("%s %s (%s; %s; %s)", userAgent, ourUserAgent, ourUserAgentComment, runtime.GOOS, runtime.GOARCH)
+
 	return &Doer{
 		httpClient: client,
-		userAgent:  userAgent,
+		userAgent:  strings.TrimSpace(ua),
 	}
 }
 
@@ -115,8 +117,7 @@ func (d *Doer) do(req *http.Request, response any) (*http.Response, error) {
 
 // formatUserAgent builds and returns the User-Agent string to use in requests.
 func (d *Doer) formatUserAgent() string {
-	ua := fmt.Sprintf("%s %s (%s; %s; %s)", d.userAgent, ourUserAgent, ourUserAgentComment, runtime.GOOS, runtime.GOARCH)
-	return strings.TrimSpace(ua)
+	return d.userAgent
 }
 
 func checkError(req *http.Request, resp *http.Response) error {
