@@ -172,6 +172,10 @@ func newHTTPSOnly(client *http.Client) *httpsOnly {
 		return &httpsOnly{rt: http.DefaultTransport}
 	}
 
+	if t, ok := client.Transport.(*httpsOnly); ok {
+		return t
+	}
+
 	return &httpsOnly{rt: client.Transport}
 }
 
