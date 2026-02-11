@@ -27,12 +27,15 @@ type Doer struct {
 
 // NewDoer Creates a new Doer.
 func NewDoer(client *http.Client, userAgent string) *Doer {
-	client.Transport = newHTTPSOnly(client)
+	// Create a shallow copy of the client to prevent side effects on the passed client (e.g. if it's shared)
+	// and to avoid recursive wrapping of the Transport if NewDoer is called multiple times.
+	httpClient := *client
+	httpClient.Transport = newHTTPSOnly(&httpClient)
 
 	ua := fmt.Sprintf("%s %s (%s; %s; %s)", userAgent, ourUserAgent, ourUserAgentComment, runtime.GOOS, runtime.GOARCH)
 
 	return &Doer{
-		httpClient: client,
+		httpClient: &httpClient,
 		userAgent:  strings.TrimSpace(ua),
 	}
 }
