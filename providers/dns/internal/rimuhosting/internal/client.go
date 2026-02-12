@@ -15,6 +15,8 @@ import (
 	querystring "github.com/google/go-querystring/query"
 )
 
+var queryArrayFixExp = regexp.MustCompile(`(%5B)(%5D)(\d+)=`)
+
 const defaultBaseURL = "https://rimuhosting.com/dns/dyndns.jsp"
 
 // Action names.
@@ -119,8 +121,7 @@ func (c *Client) do(ctx context.Context, params, result any) error {
 		return err
 	}
 
-	exp := regexp.MustCompile(`(%5B)(%5D)(\d+)=`)
-	baseURL.RawQuery = exp.ReplaceAllString(v.Encode(), "${1}${3}${2}=")
+	baseURL.RawQuery = queryArrayFixExp.ReplaceAllString(v.Encode(), "${1}${3}${2}=")
 
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, baseURL.String(), http.NoBody)
 	if err != nil {
