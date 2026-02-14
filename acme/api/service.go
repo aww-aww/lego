@@ -8,6 +8,10 @@ import (
 	"time"
 )
 
+// linkExpr is used to parse Link header.
+// Pre-compiled to avoid overhead during every request.
+var linkExpr = regexp.MustCompile(`<(.+?)>(?:;[^;]+)*?;\s*rel="(.+?)"`)
+
 type service struct {
 	core *Core
 }
@@ -23,8 +27,6 @@ func getLink(header http.Header, rel string) string {
 }
 
 func getLinks(header http.Header, rel string) []string {
-	linkExpr := regexp.MustCompile(`<(.+?)>(?:;[^;]+)*?;\s*rel="(.+?)"`)
-
 	var links []string
 
 	for _, link := range header["Link"] {
