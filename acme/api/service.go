@@ -12,6 +12,8 @@ type service struct {
 	core *Core
 }
 
+var linkExpr = regexp.MustCompile(`<(.+?)>(?:;[^;]+)*?;\s*rel="(.+?)"`)
+
 // getLink get a rel into the Link header.
 func getLink(header http.Header, rel string) string {
 	links := getLinks(header, rel)
@@ -23,8 +25,6 @@ func getLink(header http.Header, rel string) string {
 }
 
 func getLinks(header http.Header, rel string) []string {
-	linkExpr := regexp.MustCompile(`<(.+?)>(?:;[^;]+)*?;\s*rel="(.+?)"`)
-
 	var links []string
 
 	for _, link := range header["Link"] {
