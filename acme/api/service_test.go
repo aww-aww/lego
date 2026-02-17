@@ -90,3 +90,15 @@ func TestParseRetryAfter(t *testing.T) {
 		})
 	}
 }
+
+func BenchmarkGetLinks(b *testing.B) {
+	header := http.Header{
+		"Link": []string{`<https://acme-staging-v02.api.letsencrypt.org/next>; rel="next", <https://acme-staging-v02.api.letsencrypt.org/up?query>; rel="up"`},
+	}
+	rel := "up"
+
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		getLinks(header, rel)
+	}
+}
