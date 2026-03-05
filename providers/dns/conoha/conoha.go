@@ -109,7 +109,7 @@ func NewDNSProviderConfig(config *Config) (*DNSProvider, error) {
 		},
 	}
 
-	tokens, err := identifier.GetToken(context.TODO(), auth)
+	tokens, err := identifier.GetToken(context.Background(), auth)
 	if err != nil {
 		return nil, fmt.Errorf("conoha: failed to log in: %w", err)
 	}
