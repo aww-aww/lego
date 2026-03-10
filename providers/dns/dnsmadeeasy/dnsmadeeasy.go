@@ -3,7 +3,6 @@ package dnsmadeeasy
 
 import (
 	"context"
-	"crypto/tls"
 	"errors"
 	"fmt"
 	"net/http"
@@ -54,8 +53,6 @@ func NewDefaultConfig() *Config {
 	if ok {
 		tr = defaultTransport.Clone()
 	}
-
-	tr.TLSClientConfig = &tls.Config{InsecureSkipVerify: true}
 
 	return &Config{
 		TTL:                env.GetOrDefaultInt(EnvTTL, dns01.DefaultTTL),
